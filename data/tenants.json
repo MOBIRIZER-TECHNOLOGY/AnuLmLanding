@@ -1,0 +1,49 @@
+{
+  "_note": "Sample tenants. Add one object per school, NGO or company pilot; no code change needed. Slug = subdomain (slug.anulm.example) or /t/slug.",
+  "tenants": [
+    {
+      "slug": "demo-school",
+      "kind": "school",
+      "name": "Demo Government School",
+      "nameHi": "डेमो सरकारी विद्यालय",
+      "place": "Bihar",
+      "board": "Bihar Board",
+      "hero": "#ffc83d",
+      "accent": "#d7263d",
+      "headline": "Free AI study help for every child here",
+      "headlineHi": "हर बच्चे के लिए मुफ़्त पढ़ाई की मदद, बिना इंटरनेट",
+      "features": ["copy", "speak", "english", "todo"],
+      "sections": ["numbers", "study", "privacy", "community"],
+      "sample": true
+    },
+    {
+      "slug": "demo-ngo",
+      "kind": "ngo",
+      "name": "Demo Learning NGO",
+      "nameHi": "डेमो शिक्षा संस्था",
+      "place": "Uttar Pradesh",
+      "board": "CBSE",
+      "hero": "#8fd3c1",
+      "accent": "#b4232f",
+      "headline": "Offline study help for our learning centres",
+      "headlineHi": "हमारे सेंटरों के बच्चों के लिए ऑफ़लाइन पढ़ाई की मदद",
+      "features": ["copy", "scan", "speak", "english"],
+      "sections": ["study", "privacy", "numbers", "community"],
+      "sample": true
+    },
+    {
+      "slug": "demo-company",
+      "kind": "company",
+      "name": "Demo Fintech App",
+      "nameHi": "डेमो ऐप",
+      "place": "India",
+      "hero": "#c9d8ff",
+      "accent": "#c2185b",
+      "headline": "Hindi help inside our app, even offline",
+      "headlineHi": "हमारे ऐप में हिंदी मदद, बिना इंटरनेट भी",
+      "features": [],
+      "sections": ["business", "privacy", "numbers"],
+      "sample": true
+    }
+  ]
+}

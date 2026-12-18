@@ -1,0 +1,16 @@
+{
+  "name": "anulm-landing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Landing page for AnuLM, an offline Hindi-first small language model for phones",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
