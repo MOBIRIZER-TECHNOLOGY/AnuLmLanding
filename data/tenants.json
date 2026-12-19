@@ -1,19 +1,19 @@
 {
-  "_note": "Sample tenants. Add one object per school, NGO or company pilot; no code change needed. Slug = subdomain (slug.anulm.example) or /t/slug.",
+  "_note": "Sample tenants. Add one object per school, NGO or company pilot; no code change needed. Slug = subdomain (slug.anulm.example) or /t/slug. Sections: how, features, privacy, model, community. Features: book, quiz, copy, speak, english, todo.",
   "tenants": [
     {
       "slug": "demo-school",
       "kind": "school",
-      "name": "Demo Government School",
-      "nameHi": "डेमो सरकारी विद्यालय",
+      "name": "Demo School",
+      "nameHi": "डेमो विद्यालय",
       "place": "Bihar",
-      "board": "Bihar Board",
+      "board": "बिहार बोर्ड",
       "hero": "#ffc83d",
       "accent": "#d7263d",
-      "headline": "Free AI study help for every child here",
-      "headlineHi": "हर बच्चे के लिए मुफ़्त पढ़ाई की मदद, बिना इंटरनेट",
-      "features": ["copy", "speak", "english", "todo"],
-      "sections": ["numbers", "study", "privacy", "community"],
+      "headline": "Free study help for every child here, without internet",
+      "headlineHi": "यहाँ के हर बच्चे के लिए मुफ़्त पढ़ाई की मदद, बिना इंटरनेट",
+      "features": ["book", "quiz", "copy", "speak"],
+      "sections": ["how", "features", "privacy", "community"],
       "sample": true
     },
     {
@@ -27,14 +27,14 @@
       "accent": "#b4232f",
       "headline": "Offline study help for our learning centres",
       "headlineHi": "हमारे सेंटरों के बच्चों के लिए ऑफ़लाइन पढ़ाई की मदद",
-      "features": ["copy", "scan", "speak", "english"],
-      "sections": ["study", "privacy", "numbers", "community"],
+      "features": ["book", "copy", "speak", "english"],
+      "sections": ["features", "how", "privacy", "model"],
       "sample": true
     },
     {
       "slug": "demo-company",
       "kind": "company",
-      "name": "Demo Fintech App",
+      "name": "Demo App",
       "nameHi": "डेमो ऐप",
       "place": "India",
       "hero": "#c9d8ff",
@@ -42,7 +42,7 @@
       "headline": "Hindi help inside our app, even offline",
       "headlineHi": "हमारे ऐप में हिंदी मदद, बिना इंटरनेट भी",
       "features": [],
-      "sections": ["business", "privacy", "numbers"],
+      "sections": ["model", "privacy"],
       "sample": true
     }
   ]

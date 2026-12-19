@@ -1,63 +1,38 @@
 import Icon from "./Icon";
 import NotifyButton from "./NotifyButton";
 import {
-  HF_URL, stats, bars, features, steps, stack, useCases, helpWays,
+  HF_URL, MODEL_VERSION, heroFacts, howSteps, features, audience, privacyPoints,
+  stats, stack, useCases, helpWays, SECTIONS,
 } from "../lib/content";
 
-const VERSION = "v16";
-const DEFAULT_SECTIONS = ["numbers", "study", "privacy", "business", "community"];
+const NAV_LABEL = {
+  how: "कैसे काम करता है",
+  features: "खूबियाँ",
+  privacy: "प्राइवेसी",
+  model: "AnuLM मॉडल",
+  community: "ओपन सोर्स",
+};
 
 export default function Landing({ tenant = null }) {
   const t = tenant;
-  const sections = t?.sections?.length ? t.sections : DEFAULT_SECTIONS;
+  const sections = t?.sections?.length ? t.sections : SECTIONS;
   const feats = t?.features?.length ? features.filter((f) => t.features.includes(f.id)) : features;
   const style = t ? { ...(t.hero && { "--sun": t.hero, "--sun-ink": "#1b1a17" }), ...(t.accent && { "--red": t.accent }) } : undefined;
   const isBiz = t?.kind === "company";
 
   const blocks = {
-    numbers: <Numbers key="numbers" />,
-    study: feats.length ? <Study key="study" feats={feats} tenant={t} /> : null,
+    how: <How key="how" />,
+    features: feats.length ? <Features key="features" feats={feats} board={t?.board} /> : null,
     privacy: <Privacy key="privacy" />,
-    business: <Business key="business" />,
+    model: <Model key="model" open={isBiz} />,
     community: <Community key="community" />,
   };
 
   return (
     <div style={style}>
       <Nav sections={sections} tenant={t} />
-      {t?.sample && <p className="sample">Sample tenant page · उदाहरण, असली संस्था नहीं</p>}
-      <header className="hero band">
-        <div className="wrap hero-grid">
-          <div className="hero-text">
-            {t ? (
-              <>
-                <p className="kicker">AnuLM for {t.name} · {t.nameHi}</p>
-                <h1>{t.headline}</h1>
-                <p className="hi-lead">{t.headlineHi}</p>
-              </>
-            ) : (
-              <>
-                <h1>A small AI that lives inside the phone</h1>
-                <p className="hi-lead">इंटरनेट नहीं? कोई बात नहीं। AnuLM फ़ोन के अंदर ही चलता है, हिंदी, अंग्रेज़ी और Hinglish में।</p>
-              </>
-            )}
-            <ul className="facts">
-              <li>~400M parameter MoE</li>
-              <li>508 MB, fully offline on CPU</li>
-              <li>Android first</li>
-            </ul>
-            <div className="ctas">
-              {isBiz ? (
-                <a className="btn primary" href="#business">See the pilot</a>
-              ) : (
-                <a className="btn primary" href="#study">See the study app</a>
-              )}
-              <a className="btn ghost" href={HF_URL}>Model on Hugging Face</a>
-            </div>
-          </div>
-          <Phone biz={isBiz} />
-        </div>
-      </header>
+      {t?.sample && <p className="sample">उदाहरण पेज, असली संस्था नहीं · Sample tenant page</p>}
+      <Hero tenant={t} biz={isBiz} />
       {sections.map((s) => blocks[s])}
       <Contact tenant={t} />
       <Footer />
@@ -66,7 +41,6 @@ export default function Landing({ tenant = null }) {
 }
 
 function Nav({ sections, tenant }) {
-  const label = { numbers: "Numbers", study: "पढ़ाई", privacy: "Privacy", business: "Business", community: "Open source" };
   return (
     <nav className="nav">
       <div className="wrap nav-row">
@@ -75,11 +49,50 @@ function Nav({ sections, tenant }) {
           <span>AnuLM{tenant ? <small> × {tenant.name}</small> : null}</span>
         </a>
         <div className="links scroll">
-          {sections.map((s) => <a key={s} href={`#${s}`}>{label[s]}</a>)}
+          {sections.map((s) => <a key={s} href={`#${s}`}>{NAV_LABEL[s]}</a>)}
         </div>
-        <a className="btn small" href="#contact">Contact</a>
+        <a className="btn small" href="#contact">संपर्क</a>
       </div>
     </nav>
+  );
+}
+
+function Hero({ tenant: t, biz }) {
+  return (
+    <header className="hero band">
+      <div className="wrap hero-grid">
+        <div className="hero-text">
+          <p className="status"><span className="dot" aria-hidden="true" /> टेस्टिंग चल रही है · जल्द आ रहा है</p>
+          {t ? (
+            <>
+              <p className="kicker">AnuLM × {t.nameHi} · {t.name}</p>
+              <h1>{t.headlineHi}</h1>
+              <p className="en-lead">{t.headline}</p>
+            </>
+          ) : (
+            <>
+              <h1>अपनी किताब,<br />अपनी टीचर।</h1>
+              <p className="hi-lead">
+                AnuLM स्टडी ऐप मुफ़्त है और फ़ोन के अंदर ही चलता है। बच्चा अपनी किताब जोड़ता है,
+                और <b>अनु</b> उसी से पढ़ाती है, सवाल पूछती है, अटकने पर हिंट देती है।
+              </p>
+              <p className="en-lead">A free, offline study app for children. Add your own book, and अनु teaches from it.</p>
+            </>
+          )}
+          <ul className="facts">{heroFacts.map((f) => <li key={f}>{f}</li>)}</ul>
+          <div className="ctas">
+            {biz ? (
+              <a className="btn primary" href="#model">डेवलपर के लिए</a>
+            ) : (
+              <a className="btn primary" href="#how">देखिए कैसे काम करता है</a>
+            )}
+            <a className="btn ghost" href={HF_URL}>मॉडल, Hugging Face पर</a>
+          </div>
+          <p className="soon">अभी डाउनलोड के लिए नहीं। Android फ़ोन और टैबलेट पर टेस्टिंग चल रही है, iPhone बाद में।</p>
+        </div>
+        <Phone biz={biz} />
+      </div>
+    </header>
   );
 }
 
@@ -89,13 +102,13 @@ function Phone({ biz }) {
       <div className="phone">
         <div className="screen">
           <div className="bar">
-            <b>AnuLM</b>
+            <b><span className="mini">अनु</span> {biz ? "AnuLM" : "अनु टीचर"}</b>
             <span className="off"><Icon name="offline" size={14} /> Offline</span>
           </div>
           {biz ? <BizScreen /> : <StudyScreen />}
         </div>
       </div>
-      <figcaption>Example screen, illustration only</figcaption>
+      <figcaption>उदाहरण स्क्रीन · Illustration</figcaption>
     </figure>
   );
 }
@@ -103,21 +116,20 @@ function Phone({ biz }) {
 function StudyScreen() {
   return (
     <>
-      <div className="copy">
-        <p className="q">प्र. पौधे अपना भोजन कैसे बनाते हैं?</p>
-        <p className="hw">पौधे सूरज की रोशनी, <Tick /></p>
-        <p className="hw">पानी और <span className="ring">हवा</span> से</p>
-        <p className="hw">भोजन बनाते हैं। <Tick /></p>
+      <p className="book-chip"><Icon name="book" size={15} /> मेरी किताब: विज्ञान · पेज 42</p>
+      <div className="chat">
+        <p className="msg me">पौधे खाना कैसे बनाते हैं?</p>
+        <p className="msg anu">
+          तुम्हारी किताब में लिखा है: पौधे धूप, पानी और कार्बन डाइऑक्साइड से भोजन बनाते हैं।
+          <span className="cite">पेज 42</span>
+        </p>
+        <p className="msg anu ask">अब तुम बताओ: पौधे को भोजन बनाने के लिए कौन-कौन सी चीज़ें चाहिए?</p>
+        <p className="msg me">धूप और पानी</p>
+        <p className="msg anu hint"><b>हिंट</b> करीब हो! एक चीज़ हवा से आती है। पेज 42 की दूसरी लाइन देखो।</p>
       </div>
-      <div className="fb">
-        <div className="score"><span>4/5</span> जाँच पूरी</div>
-        <p>बहुत अच्छा! ‘हवा’ की जगह ‘कार्बन डाइऑक्साइड’ लिखो, तो पूरा सही।</p>
-      </div>
-      <div className="say">
-        <p>Say: <i>The weather is nice today</i></p>
-        <div className="words">
-          <span>The</span><span className="bad">weather</span><span>is</span><span>nice</span><span>today</span>
-        </div>
+      <div className="dock">
+        <span className="pill"><Icon name="spark" size={15} /> क्विज़ 2/5</span>
+        <span className="micbtn" aria-hidden="true"><Icon name="mic" size={20} /></span>
       </div>
     </>
   );
@@ -134,63 +146,60 @@ function BizScreen() {
         <div className="score"><Icon name="shield" size={18} /> सावधान</div>
         <p>यह मैसेज धोखा हो सकता है। बैंक कभी लिंक से KYC नहीं माँगता। लिंक मत खोलिए।</p>
       </div>
-      <div className="say"><p>Checked on this phone. Nothing was sent anywhere.</p></div>
+      <p className="say">इसी फ़ोन पर जाँचा गया। कुछ भी बाहर नहीं भेजा गया।</p>
     </>
   );
 }
 
-function Tick() {
-  return <span className="tick"><Icon name="check" size={16} /></span>;
+function Head({ hi, en, children }) {
+  return (
+    <div className="head">
+      <h2>{hi}</h2>
+      <p className="en-sub">{en}</p>
+      {children && <p className="hi-sub">{children}</p>}
+    </div>
+  );
 }
 
-function Numbers() {
+function How() {
   return (
-    <section id="numbers" className="band numbers">
+    <section id="how" className="band how">
       <div className="wrap">
-        <h2>Measured, not promised</h2>
-        <p className="hi-sub">v16 के नंबर, Android फ़ोन (OPPO) पर जाँचे गए।</p>
-        <div className="stats">
-          {stats.map((s) => (
-            <div key={s.big} className="stat">
-              <b>{s.big}</b>
-              <span>{s.en}</span>
-              <small>{s.hi}</small>
-            </div>
+        <Head hi="तीन कदम, बस" en="How it works" />
+        <ol className="steps">
+          {howSteps.map((s, i) => (
+            <li key={s.en} className="step">
+              <span className="num" aria-hidden="true">{i + 1}</span>
+              <span className="ic"><Icon name={s.icon} /></span>
+              <h3>{s.hi}</h3>
+              <p className="en">{s.en}</p>
+              <p>{s.text}</p>
+            </li>
           ))}
-        </div>
-        <div className="bars">
-          {bars.map((b) => (
-            <div key={b.label} className="row">
-              <span className="lbl">{b.label}</span>
-              <span className="track">
-                <span className="fill" style={{ width: `${b.v}%` }} />
-                <span className="goal" title="Target 90%" />
-              </span>
-              <b>{b.v}%</b>
-            </div>
-          ))}
-          <p className="note">Line marks our 90% target. Hinglish tool choice is the weak spot today; v17 is training to lift it.</p>
-        </div>
+        </ol>
+        <blockquote className="promise">
+          <p>अनु जवाब रटवाती नहीं। पहले हिंट, फिर एक और हिंट, ताकि बच्चा खुद सोचकर पहुँचे।</p>
+          <cite>Hints first, never just the answer.</cite>
+        </blockquote>
       </div>
     </section>
   );
 }
 
-function Study({ feats, tenant }) {
-  const board = tenant?.board ? [tenant.board] : ["CBSE", "Bihar Board"];
+function Features({ feats, board }) {
+  const tags = board ? [board, ...audience.filter((a) => !/CBSE|बोर्ड/.test(a))] : audience;
   return (
-    <section id="study" className="band study">
+    <section id="features" className="band features">
       <div className="wrap">
-        <h2>गाँव का बच्चा भी फ्री में पढ़ सके</h2>
-        <p className="hi-sub">The AnuLM study app: a teacher on the phone that checks, explains and listens. Free for government-school and poor children, without limits.</p>
-        <div className="boards">{board.map((b) => <span key={b}>{b}</span>)}<span>Class 6 से शुरुआत</span></div>
+        <Head hi="पढ़ाई के लिए जो चाहिए, एक ही ऐप में" en="Everything a child needs to study, in one app" />
+        <ul className="tags">{tags.map((b) => <li key={b}>{b}</li>)}</ul>
         <div className={`feats n${feats.length}`}>
           {feats.map((f) => (
             <article key={f.id} className={f.main ? "feat main" : "feat"}>
               <span className="ic"><Icon name={f.icon} /></span>
-              <h3>{f.en}</h3>
-              <p>{f.hi}</p>
-              {f.main && <em>Main feature</em>}
+              <h3>{f.hi}</h3>
+              <p className="en">{f.en}</p>
+              <p>{f.text}</p>
             </article>
           ))}
         </div>
@@ -203,41 +212,56 @@ function Privacy() {
   return (
     <section id="privacy" className="band privacy">
       <div className="wrap">
-        <h2>Nothing leaves the phone</h2>
-        <p className="hi-sub">बच्चा जो लिखता, बोलता या फ़ोटो लेता है, वह फ़ोन से बाहर नहीं जाता। No internet, no cloud, no per-token bill.</p>
-        <div className="steps">
-          {steps.map((s, i) => (
-            <div key={s.en} className="step">
-              <span className="ic"><Icon name={s.icon} /></span>
-              <b>{s.en}</b>
-              <span>{s.hi}</span>
-              {i < steps.length - 1 && <span className="arrow" aria-hidden="true">→</span>}
+        <Head hi="बच्चे का डेटा, बच्चे के फ़ोन में" en="No account, no cloud. Nothing a child writes, says or scans leaves the phone." />
+        <div className="cards">
+          {privacyPoints.map((p) => (
+            <div key={p.en} className="card">
+              <span className="ic"><Icon name={p.icon} /></span>
+              <h3>{p.hi}</h3>
+              <p className="en">{p.en}</p>
+              <p>{p.text}</p>
             </div>
           ))}
         </div>
-        <ul className="chips">{stack.map((s) => <li key={s}>{s}</li>)}</ul>
       </div>
     </section>
   );
 }
 
-function Business() {
+function Model({ open }) {
   return (
-    <section id="business" className="band business">
-      <div className="wrap biz-grid">
-        <div>
-          <h2>Hindi help inside your app, offline</h2>
-          <p className="hi-sub">AnuLM SDK pilot: your users get Hindi answers on their own phone. No internet needed, no per-token cost, their data stays with them.</p>
-          <a className="btn primary" href="#contact">Talk about a pilot</a>
-        </div>
-        <div className="cases">
-          {useCases.map((u) => (
-            <article key={u.en} className="case">
-              <span className="ic"><Icon name={u.icon} /></span>
-              <div><h3>{u.en}</h3><p>{u.hi}</p></div>
-            </article>
+    <section id="model" className="band model">
+      <div className="wrap">
+        <Head hi="अनु के पीछे AnuLM, हमारा अपना छोटा मॉडल" en="Our own small language model, built to run on the phone">
+          लगभग 400M पैरामीटर का मॉडल, जो फ़ोन के CPU पर चलता है और हिंदी, अंग्रेज़ी और Hinglish समझता है।
+        </Head>
+        <div className="stats">
+          {stats.map((s) => (
+            <div key={s.big} className="stat">
+              <b>{s.big}</b>
+              <span>{s.hi}</span>
+              <small>{s.en}</small>
+            </div>
           ))}
         </div>
+        <p className="note">नंबर v16 के हैं, Android फ़ोन (OPPO) पर जाँचे गए। Measured on v16.</p>
+        <ul className="chips">{stack.map((s) => <li key={s}>{s}</li>)}</ul>
+
+        <details className="dev" open={open}>
+          <summary>
+            <span className="ic"><Icon name="code" /></span>
+            <span><b>डेवलपर के लिए: AnuLM SDK</b><small>For developers</small></span>
+          </summary>
+          <div className="dev-body">
+            <p>AnuLM को अपने Android ऐप में लगाइए: आपके यूज़र को हिंदी में मदद उन्हीं के फ़ोन पर, बिना इंटरनेट और बिना per-token खर्च।</p>
+            <ul className="cases">
+              {useCases.map((u) => (
+                <li key={u.en}><Icon name={u.icon} size={20} /><span>{u.hi}<small>{u.en}</small></span></li>
+              ))}
+            </ul>
+            <a className="btn ghost" href="#contact">पायलट के बारे में बात करें</a>
+          </div>
+        </details>
       </div>
     </section>
   );
@@ -247,19 +271,23 @@ function Community() {
   return (
     <section id="community" className="band community">
       <div className="wrap">
-        <h2>Open source. मिलकर बनाएँ।</h2>
-        <p className="hi-sub">AnuLM is built in the open. The v11 phone model is already public on Hugging Face; code and training recipes are being prepared for an open release. Join early and help shape a Hindi-first AI that anyone can run.</p>
+        <Head hi="ओपन सोर्स। मिलकर बनाएँ।" en="Built in the open">
+          फ़ोन पर चलने वाले AnuLM मॉडल Hugging Face पर सबके लिए खुले हैं। कोड और ट्रेनिंग के तरीके भी खुली रिलीज़ के लिए तैयार हो रहे हैं।
+        </Head>
         <div className="help">
           {helpWays.map((h) => (
-            <div key={h.en} className="way"><Icon name="check" size={18} /><div><b>{h.en}</b><span>{h.hi}</span></div></div>
+            <div key={h.en} className="way">
+              <Icon name="check" size={18} />
+              <div><b>{h.hi}</b><span>{h.text}</span></div>
+            </div>
           ))}
         </div>
         <div className="ctas">
-          <a className="btn primary" href="#contact">Join the community</a>
+          <a className="btn primary" href="#contact">जुड़िए</a>
           <a className="btn ghost" href={HF_URL}>Model card</a>
-          <NotifyButton version={VERSION} />
+          <NotifyButton version={MODEL_VERSION} />
         </div>
-        <p className="note">Licence and community channel will be announced here. Data contributions must be openly licensed.</p>
+        <p className="note">लाइसेंस और कम्युनिटी चैनल यहीं बताए जाएँगे। डेटा खुले लाइसेंस वाला ही लिया जाएगा।</p>
       </div>
     </section>
   );
@@ -270,11 +298,11 @@ function Contact({ tenant }) {
     <section id="contact" className="band contact">
       <div className="wrap contact-row">
         <div>
-          <h2>{tenant ? `Questions from ${tenant.name}?` : "Let’s talk"}</h2>
-          <p className="hi-sub">Pilots, schools, NGOs, contributors. बात करें।</p>
+          <h2>{tenant ? `${tenant.nameHi} से सवाल?` : "बात करें"}</h2>
+          <p className="hi-sub">स्कूल, संस्था, शिक्षक, डेवलपर। Schools, NGOs, teachers and developers.</p>
         </div>
         <details className="contact-box">
-          <summary className="btn primary">Contact</summary>
+          <summary className="btn primary">संपर्क</summary>
           <p>संपर्क जानकारी जल्द यहाँ होगी। Contact details coming soon.</p>
         </details>
       </div>
@@ -287,7 +315,7 @@ function Footer() {
     <footer className="band footer">
       <div className="wrap foot-row">
         <span className="logo"><span className="mark">अनु</span> AnuLM</span>
-        <span>Built in India for Hindi-first users</span>
+        <span>भारत में बना, हिंदी में पढ़ने वाले बच्चों के लिए</span>
         <span className="foot-links">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
