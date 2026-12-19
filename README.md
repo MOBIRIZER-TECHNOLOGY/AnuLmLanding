@@ -31,4 +31,4 @@ All text and numbers are in `lib/content.js` (Hindi first, short English line). 
 - Not deployed anywhere. The app is in testing, so the page says "coming soon" and offers no download.
 
 ## Preview
-`bun scripts/preview/build.mjs <outdir>` (from the project folder) renders the same components to static, JS-free HTML pages with a tiny React shim, so it needs no `npm install`.
+`bun scripts/preview/build.mjs <outdir>` (from the project folder) renders the same components to static, JS-free HTML pages with a tiny React shim, so it needs no `npm install`. Add `--single` for one self-contained `index.html` (privacy and terms open in place).
