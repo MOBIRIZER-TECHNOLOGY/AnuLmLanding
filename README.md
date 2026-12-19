@@ -1,6 +1,6 @@
 # AnuLM landing site (Next.js)
 
-Bilingual (English + Hindi) landing site for AnuLM, mobile-first, with multi-tenant pages.
+Hindi-first landing site for the AnuLM study app (free, offline, own-book tutor अनु), mobile-first, with multi-tenant pages.
 
 ## Run
     npm install
@@ -8,7 +8,7 @@ Bilingual (English + Hindi) landing site for AnuLM, mobile-first, with multi-ten
     npm run build && npm start
 
 ## Pages
-- `/` main landing: hero, numbers (v16), study app, privacy, business pilot, open source, contact
+- `/` main landing: hero, how it works, features, privacy, AnuLM model (v16 numbers) with a small developer/SDK section, open source, contact
 - `/t/<slug>` tenant page (school, NGO, company), from `data/tenants.json`
 - `/privacy`, `/terms` DRAFTS for review, not legal advice
 
@@ -22,13 +22,13 @@ Bilingual (English + Hindi) landing site for AnuLM, mobile-first, with multi-ten
 `components/NotifyButton.jsx` + `public/sw.js`: the browser remembers the opt-in and shows a local notification when a newer model version is listed than the one it last saw. Real push to closed browsers needs a push server later.
 
 ## Content
-All text and numbers are in `lib/content.js`. Numbers are v16 measurements; update with each model release.
+All text and numbers are in `lib/content.js` (Hindi first, short English line). Numbers are v16 measurements; update with each model release. Sections: how, features, privacy, model, community.
 
 ## Open items
 - Contact button has no address yet.
 - Licence for code/data not chosen; community channel not created.
 - iOS/web app not claimed on the page (Android first).
-- Not deployed anywhere.
+- Not deployed anywhere. The app is in testing, so the page says "coming soon" and offers no download.
 
 ## Preview
-`node scripts/make-preview.mjs <outdir>` (site running on port 3123) writes static, JS-free copies of the pages.
+`bun scripts/preview/build.mjs <outdir>` (from the project folder) renders the same components to static, JS-free HTML pages with a tiny React shim, so it needs no `npm install`.
